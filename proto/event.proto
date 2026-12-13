@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package edr.v1;
+
+// Keep in sync with common/include/edr/event.hpp.
+message ProcessEvent {
+  uint32 pid = 1;
+  uint32 parent_pid = 2;
+  string image_path = 3;
+  string parent_image_path = 4;
+}
