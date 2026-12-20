@@ -1,39 +1,56 @@
 # Mini EDR
 
-Agent thu thập sự kiện process, so với rule và cảnh báo. Viết bằng C++20.
+A small endpoint detection and response (EDR) agent in C++20: it collects process events, matches them against rules and raises alerts. Early stage: the agent reads simulated events for now.
 
-## Cấu trúc
+## Features
 
-| Thư mục | Nội dung |
-|---|---|
-| `common/` | Kiểu dữ liệu dùng chung |
-| `agent/` | Thu thập sự kiện và rule engine |
-| `server/` | Nhận và lưu sự kiện |
-| `dashboard/` | Giao diện Qt |
-| `proto/` | Định nghĩa Protobuf |
-| `tests/` | GoogleTest |
+- Event model shared by the agent, server and dashboard
+- Rule engine that alerts on suspicious process events (for example, execution from `/tmp`)
+- Pluggable event sources, with a simulated source (`agent/src/fake_source.cpp`)
+- Protobuf schema for agent-to-server messages (the server is a stub)
+- Optional Qt dashboard (skeleton)
 
-Agent hiện dùng dữ liệu giả (`agent/src/fake_source.cpp`).
+## Tech stack
 
-## Build
+C++20, CMake with presets, GoogleTest, Qt 6 (optional).
+
+## Getting started
+
+Prerequisites: a C++20 compiler, CMake, GoogleTest.
 
 ```bash
 sudo apt install build-essential cmake libgtest-dev
 cmake --preset debug
 cmake --build --preset debug
-ctest --preset debug
 ./build/debug/agent/edr_agent
 ```
 
-Đổi `debug` thành `asan` hoặc `tsan` để chạy sanitizer.
+To build the dashboard, install `qt6-base-dev` and add `-DEDR_BUILD_DASHBOARD=ON` when configuring.
 
-Dashboard: cài `qt6-base-dev`, rồi thêm `-DEDR_BUILD_DASHBOARD=ON` khi configure.
+## Running tests
 
-## Việc cần làm
+```bash
+ctest --preset debug
+```
 
-- [ ] Collector eBPF (`agent/src/platform/linux/`)
-- [ ] Hàng đợi thread-safe và worker thread
-- [ ] Thêm rule, đọc rule từ file cấu hình
-- [ ] Server Boost.Asio, TLS, SQLite
-- [ ] Dashboard Qt
-- [ ] Collector ETW cho Windows
+Use the `asan` or `tsan` preset instead of `debug` to run the tests under AddressSanitizer or ThreadSanitizer.
+
+## Project structure
+
+```
+common/      shared event types
+agent/       event sources and the rule engine
+server/      event server (stub)
+dashboard/   Qt dashboard
+proto/       Protobuf definitions
+tests/       GoogleTest tests
+```
+
+## Roadmap
+
+- eBPF collector for Linux ([agent/src/platform/linux](agent/src/platform/linux/README.md))
+- Thread-safe event queue and worker threads
+- More rules, loaded from a configuration file
+- Server with Boost.Asio, TLS and SQLite
+- Qt dashboard
+- ETW collector for Windows ([agent/src/platform/windows](agent/src/platform/windows/README.md))

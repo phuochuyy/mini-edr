@@ -1,9 +1,9 @@
-# Collector Linux (eBPF)
+# Linux collector (eBPF)
 
-Cần viết:
+To do:
 
-1. `process.bpf.c`: gắn vào tracepoint `sched/sched_process_exec`, gửi sự kiện qua ring buffer.
-2. `ebpf_source.cpp`: lớp kế thừa `edr::EventSource`, nạp chương trình bằng `libbpf`.
-3. Cập nhật `agent/CMakeLists.txt` để dùng file này thay cho `fake_source.cpp`.
+1. `process.bpf.c`: attach to the `sched/sched_process_exec` tracepoint and send events through a ring buffer.
+2. `ebpf_source.cpp`: a class derived from `edr::EventSource` that loads the program with `libbpf`.
+3. Update `agent/CMakeLists.txt` to build this source instead of `fake_source.cpp`.
 
-Gói cần cài: `clang libbpf-dev bpftool`. Chạy agent cần quyền root.
+Packages: `clang libbpf-dev bpftool`. The agent must run as root.

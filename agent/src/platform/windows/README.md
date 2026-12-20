@@ -1,4 +1,4 @@
-# Collector Windows (ETW)
+# Windows collector (ETW)
 
-Cần viết `etw_source.cpp`: lớp kế thừa `edr::EventSource`, đọc provider
-`Microsoft-Windows-Kernel-Process` (Win32 API hoặc `krabsetw`). Chạy cần quyền Administrator.
+To do: `etw_source.cpp`, a class derived from `edr::EventSource` that reads the
+`Microsoft-Windows-Kernel-Process` provider (Win32 API or `krabsetw`). It must run as Administrator.
